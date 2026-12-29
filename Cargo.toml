@@ -1,0 +1,37 @@
+[package]
+name = "docsmith"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Offline, version-pinned docs-to-MCP compiler — index llms.txt, repos, and local docs into SQLite FTS5 and serve over local MCP with zero vector DBs."
+repository = "https://github.com/hatimbenayad/docsmith"
+readme = "README.md"
+keywords = ["mcp", "sqlite", "fts5", "documentation", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4.5", features = ["derive"] }
+dirs = "5.0"
+flate2 = "1.0"
+hex = "0.4"
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "gzip", "deflate"] }
+rusqlite = { version = "0.32", features = ["bundled", "modern_sqlite"] }
+scraper = "0.22"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tar = "0.4"
+toml = "0.8"
+url = "2.5"
+walkdir = "2.5"
+
+[dev-dependencies]
+tempfile = "3.13"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

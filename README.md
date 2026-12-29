@@ -1,5 +1,9 @@
 # docsmith
 
+[![CI](https://github.com/hatimbenayad/docsmith/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hatimbenayad/docsmith/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/hatimbenayad/=2563eb)](https://github.com/hatimbenayad/docsmith/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **100% offline, version-pinned docs-to-MCP compiler.**
 
 Point `docsmith` at any `llms.txt`, GitHub repository, documentation URL, or local Markdown folder — or run `docsmith sync` to read your `package.json`, `Cargo.toml`, or `pyproject.toml` — and it compiles everything into a tiny, portable **SQLite FTS5 (BM25)** database with **zero vector databases, zero embedding APIs, and zero cloud dependencies**, then serves it to any coding agent (Claude Code, Cursor, Codex, OpenCode) over `stdio` MCP.
@@ -18,6 +22,27 @@ Point `docsmith` at any `llms.txt`, GitHub repository, documentation URL, or loc
 
 ## Install / Build from Source
 
+### Install Prebuilt Binary (No Rust Toolchain Needed)
+
+**macOS (Apple Silicon):**
+```sh
+curl -fsSL https://github.com/hatimbenayad/docsmith/releases/latest/download/docsmith-v0.1.0-aarch64-apple-darwin.tar.gz | tar -xz
+sudo mv docsmith /usr/local/bin/docsmith
+```
+
+**Linux (x86_64):**
+```sh
+curl -fsSL https://github.com/hatimbenayad/docsmith/releases/latest/download/docsmith-v0.1.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+sudo mv docsmith /usr/local/bin/docsmith
+```
+
+**Windows (PowerShell x64):**
+```powershell
+irm https://github.com/hatimbenayad/docsmith/releases/latest/download/docsmith-v0.1.0-x86_64-pc-windows-msvc.zip -OutFile docsmith.zip
+Expand-Archive docsmith.zip -DestinationPath "$env:LOCALAPPDATA\docsmith" -Force
+```
+
+
 Requires Rust `1.80+` (SQLite with FTS5 is bundled — no system `libsqlite3` required):
 
 ```bash
@@ -29,6 +54,27 @@ cargo install --path .
 ---
 
 ## Quickstart
+
+### Install Prebuilt Binary (No Rust Toolchain Needed)
+
+**macOS (Apple Silicon):**
+```sh
+curl -fsSL https://github.com/hatimbenayad/docsmith/releases/latest/download/docsmith-v0.1.0-aarch64-apple-darwin.tar.gz | tar -xz
+sudo mv docsmith /usr/local/bin/docsmith
+```
+
+**Linux (x86_64):**
+```sh
+curl -fsSL https://github.com/hatimbenayad/docsmith/releases/latest/download/docsmith-v0.1.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+sudo mv docsmith /usr/local/bin/docsmith
+```
+
+**Windows (PowerShell x64):**
+```powershell
+irm https://github.com/hatimbenayad/docsmith/releases/latest/download/docsmith-v0.1.0-x86_64-pc-windows-msvc.zip -OutFile docsmith.zip
+Expand-Archive docsmith.zip -DestinationPath "$env:LOCALAPPDATA\docsmith" -Force
+```
+
 
 ```bash
 # 1. Generate starter docsmith.toml and print the .mcp.json snippet

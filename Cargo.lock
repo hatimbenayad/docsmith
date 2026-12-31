@@ -397,7 +397,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "docsmith"
+name = "docsmith-mcp"
 version = "0.1.0"
 dependencies = [
  "anyhow",

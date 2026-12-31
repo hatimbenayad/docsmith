@@ -1,10 +1,12 @@
 # docsmith
 
 [![CI](https://github.com/hatimbenayad/docsmith/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hatimbenayad/docsmith/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/hatimbenayad/=2563eb)](https://github.com/hatimbenayad/docsmith/releases/latest)
+[![Release](https://img.shields.io/github/v/release/hatimbenayad/docsmith?color=2563eb)](https://github.com/hatimbenayad/docsmith/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **100% offline, version-pinned docs-to-MCP compiler.**
+
+![docsmith SQLite FTS5 indexing and sub-3ms offline MCP search](docs/demo.png)
 
 Point `docsmith` at any `llms.txt`, GitHub repository, documentation URL, or local Markdown folder — or run `docsmith sync` to read your `package.json`, `Cargo.toml`, or `pyproject.toml` — and it compiles everything into a tiny, portable **SQLite FTS5 (BM25)** database with **zero vector databases, zero embedding APIs, and zero cloud dependencies**, then serves it to any coding agent (Claude Code, Cursor, Codex, OpenCode) over `stdio` MCP.
 

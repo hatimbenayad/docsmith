@@ -1,13 +1,22 @@
 [package]
-name = "docsmith"
+name = "docsmith-mcp"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "Offline, version-pinned docs-to-MCP compiler — index llms.txt, repos, and local docs into SQLite FTS5 and serve over local MCP with zero vector DBs."
+homepage = "https://github.com/hatimbenayad/docsmith"
 repository = "https://github.com/hatimbenayad/docsmith"
 readme = "README.md"
 keywords = ["mcp", "sqlite", "fts5", "documentation", "cli"]
 categories = ["command-line-utilities", "development-tools"]
+
+[lib]
+name = "docsmith"
+path = "src/lib.rs"
+
+[[bin]]
+name = "docsmith"
+path = "src/main.rs"
 
 [dependencies]
 anyhow = "1.0"
